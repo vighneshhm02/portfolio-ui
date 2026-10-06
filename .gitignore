@@ -1,0 +1,17 @@
+# macOS / Windows
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Logs / caches
+*.log
+node_modules/
+.cache/
+
+# Local env
+.env
+.env.local
