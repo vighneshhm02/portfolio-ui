@@ -11,6 +11,10 @@ Thumbs.db
 *.log
 node_modules/
 .cache/
+.vite/
+
+# Build output
+dist/
 
 # Local env
 .env

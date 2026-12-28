@@ -1,52 +1,57 @@
-# Portfolio
+# Vighnesh H M — Portfolio
 
-A placeholder portfolio site. No build step, no dependencies — plain HTML, CSS,
-and JavaScript, configured for GitHub Pages.
+A single-page application portfolio built with React, React Router, Vite, and
+Tailwind CSS. The design is monochrome, responsive, and supports light and dark
+themes.
 
-## Local preview
+## Routes
 
-Any static server works. For example:
+| Path               | Page                                        |
+| ------------------ | ------------------------------------------- |
+| `/`                | Intro, skills, and contact information      |
+| `/blog`            | Writing list with titles and publish dates  |
+| `/blog/:slug`      | Individual essay                            |
+| `/projects`        | Project details                             |
+| `/experience`      | Work history, education, and achievements   |
+| `/contact`         | Contact details                             |
+| `*`                | Not-found page                              |
+
+## Local development
+
+Requires Node 22.12 or newer.
 
 ```bash
-python3 -m http.server 8000
+npm install
+npm run dev
 ```
 
-Then open http://localhost:8000.
+Build and preview the production output:
 
-## Deploy to GitHub Pages
+```bash
+npm run build
+npm run preview
+```
 
-1. Create an empty repo on GitHub (no README, so the first push is clean).
-2. Point this directory at it and push:
+## Editing content
 
-   ```bash
-   git init -b main
-   git remote add origin git@github.com:<you>/<repo>.git
-   git add .
-   git commit -m "Initial portfolio"
-   git push -u origin main
-   ```
+| What                                          | Where                          |
+| --------------------------------------------- | ------------------------------ |
+| Profile, skills, projects, experience, links  | `src/data/site.js`             |
+| Blog titles, dates, excerpts, and essays      | `src/data/posts.js`            |
+| Pages and routes                              | `src/pages/`, `src/App.jsx`    |
+| Colors, fonts, and shared styles              | `src/index.css`                |
+| Favicon and self-hosted fonts                 | `public/`                      |
 
-3. In **Settings → Pages**, set **Source** to **GitHub Actions**.
-4. The `deploy.yml` workflow publishes the site on every push to `main`. The
-   URL shows up in the workflow run summary.
+The four blog posts are sample essays written from the experience and projects
+in the résumé. Replace them in `src/data/posts.js` when publishing your own
+writing. The phone number from the résumé is intentionally not included.
 
-`404.html` is served for unknown paths, and `.nojekyll` stops Jekyll from
-ignoring anything.
+## Deployment
 
-## Customizing
+The workflow in `.github/workflows/deploy.yml` runs `npm ci` and `npm run build`
+on every push to `main`, then deploys `dist/` to GitHub Pages. Enable
+**Settings → Pages → Source → GitHub Actions** in the repository.
 
-| What              | Where                                        |
-| ----------------- | -------------------------------------------- |
-| Content           | `index.html`                                  |
-| Styling, colors   | `assets/css/style.css` (`:root` variables)    |
-| Behaviour, form   | `assets/js/main.js`                           |
-| Favicon           | `assets/favicon.svg`                          |
-
-Colors, spacing, and fonts all live in the `:root` custom properties, so
-re-theming the whole site means editing the first dozen lines of the CSS.
-
-The contact form is a demo: it validates input and shows a confirmation, but
-makes no network request. Point it at Formspree or a serverless function when
-you want real submissions.
-
-Social links and email are placeholder values under `#contact`.
+`public/CNAME` points to `visionofv.com`. The Vite config copies the built
+`index.html` to `404.html` so direct visits to client-side routes work on GitHub
+Pages.

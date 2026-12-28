@@ -1,246 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ada Lovelace &mdash; Portfolio</title>
-  <meta name="description" content="Placeholder portfolio for a software engineer. Built as a static site for GitHub Pages." />
-
-  <meta property="og:title" content="Ada Lovelace — Portfolio" />
-  <meta property="og:description" content="Placeholder portfolio for a software engineer." />
-  <meta property="og:type" content="website" />
-
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="assets/css/style.css" />
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <nav class="nav container" aria-label="Main">
-      <a class="nav__brand" href="#top">Ada Lovelace</a>
-
-      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
-        <span class="nav__toggle-bar" aria-hidden="true"></span>
-        <span class="sr-only">Toggle menu</span>
-      </button>
-
-      <ul class="nav__menu" id="nav-menu">
-        <li><a href="#work">Work</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main id="main">
-    <!-- Hero -->
-    <section class="hero container" id="top">
-      <p class="hero__eyebrow">Hello, I'm</p>
-      <h1 class="hero__title">Ada Lovelace</h1>
-      <p class="hero__subtitle">
-        Software engineer building reliable backends and the tools that make
-        teams faster. Currently based in London, working with Go, TypeScript,
-        and a lot of Postgres.
-      </p>
-      <div class="hero__actions">
-        <a class="btn btn--primary" href="#work">See my work</a>
-        <a class="btn btn--ghost" href="#contact">Get in touch</a>
-      </div>
-      <ul class="hero__meta">
-        <li>5+ years shipping to production</li>
-        <li>Open to new roles</li>
-        <li>Remote friendly</li>
-      </ul>
-    </section>
-
-    <!-- Work -->
-    <section class="section container" id="work">
-      <h2 class="section__title">Selected work</h2>
-      <p class="section__lead">A few placeholder projects. Replace these with your own case studies.</p>
-
-      <div class="grid grid--projects">
-        <article class="card">
-          <h3 class="card__title">Ledger API</h3>
-          <p class="card__meta">Go &middot; Postgres &middot; 2024</p>
-          <p class="card__body">
-            Rewrote a double-entry ledger service handling ~40M requests a day.
-            Cut p99 latency from 480ms to 60ms and eliminated a nightly reconciliation
-            job that previously took three hours.
-          </p>
-          <ul class="tags">
-            <li>Go</li>
-            <li>gRPC</li>
-            <li>Kafka</li>
-          </ul>
-          <a class="card__link" href="#contact">Discuss a similar project</a>
-        </article>
-
-        <article class="card">
-          <h3 class="card__title">Design System</h3>
-          <p class="card__meta">TypeScript &middot; React &middot; 2023</p>
-          <p class="card__body">
-            Built an internal component library adopted by nine product teams.
-            Accessibility audit coverage went from 40% to 96%, and new feature
-            scaffolding dropped from days to hours.
-          </p>
-          <ul class="tags">
-            <li>React</li>
-            <li>Storybook</li>
-            <li>a11y</li>
-          </ul>
-          <a class="card__link" href="#contact">Discuss a similar project</a>
-        </article>
-
-        <article class="card">
-          <h3 class="card__title">Query Planner</h3>
-          <p class="card__meta">Rust &middot; ClickHouse &middot; 2023</p>
-          <p class="card__body">
-            A cost-based planner that learned join ordering from real workload
-            histograms. Reported dashboard load times dropped by 70% across the
-            analytics team without any schema changes.
-          </p>
-          <ul class="tags">
-            <li>Rust</li>
-            <li>ClickHouse</li>
-            <li>WASM</li>
-          </ul>
-          <a class="card__link" href="#contact">Discuss a similar project</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- About -->
-    <section class="section section--alt" id="about">
-      <div class="container about">
-        <div>
-          <h2 class="section__title">About</h2>
-          <p>
-            I started out writing PHP for a small print shop and never really
-            stopped caring about whether the thing under me is understandable.
-            These days I work mostly on data infrastructure and the interfaces
-            that let other people build on top of it.
-          </p>
-          <p>
-            Outside of work I maintain a small open-source rate limiter, bake
-            sourdough with questionable consistency, and run slowly but
-            consistently.
-          </p>
-        </div>
-        <dl class="stats">
-          <div class="stat">
-            <dt>Years experience</dt>
-            <dd>5+</dd>
-          </div>
-          <div class="stat">
-            <dt>Projects shipped</dt>
-            <dd>30</dd>
-          </div>
-          <div class="stat">
-            <dt>Open-source commits</dt>
-            <dd>1.2k</dd>
-          </div>
-          <div class="stat">
-            <dt>Coffee consumed</dt>
-            <dd>&infin;</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- Skills -->
-    <section class="section container" id="skills">
-      <h2 class="section__title">Skills</h2>
-      <p class="section__lead">Tools I reach for often.</p>
-
-      <div class="grid grid--skills">
-        <div class="skill-group">
-          <h3>Languages</h3>
-          <ul>
-            <li>Go</li>
-            <li>TypeScript</li>
-            <li>Rust</li>
-            <li>Python</li>
-            <li>SQL</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Backend</h3>
-          <ul>
-            <li>Postgres</li>
-            <li>Redis</li>
-            <li>Kafka</li>
-            <li>Kubernetes</li>
-            <li>Terraform</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Frontend</h3>
-          <ul>
-            <li>React</li>
-            <li>HTML &amp; CSS</li>
-            <li>Vite</li>
-            <li>Accessibility</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Practice</h3>
-          <ul>
-            <li>Code review</li>
-            <li>Observability</li>
-            <li>Incident response</li>
-            <li>Technical writing</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section section--alt" id="contact">
-      <div class="container contact">
-        <h2 class="section__title">Contact</h2>
-        <p class="section__lead">
-          This is a placeholder form. Wire it up to Formspree, a serverless
-          function, or swap it for a plain mailto link.
-        </p>
-
-        <form class="form" id="contact-form" novalidate>
-          <div class="form__row">
-            <label class="form__label" for="name">Name</label>
-            <input class="form__input" id="name" name="name" type="text" autocomplete="name" required />
-          </div>
-
-          <div class="form__row">
-            <label class="form__label" for="email">Email</label>
-            <input class="form__input" id="email" name="email" type="email" autocomplete="email" required />
-          </div>
-
-          <div class="form__row">
-            <label class="form__label" for="message">Message</label>
-            <textarea class="form__input" id="message" name="message" rows="5" required></textarea>
-          </div>
-
-          <button class="btn btn--primary" type="submit">Send message</button>
-          <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
-        </form>
-
-        <ul class="socials">
-          <li><a href="https://github.com" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="https://www.linkedin.com" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a href="mailto:hello@example.com">hello@example.com</a></li>
-        </ul>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <p>&copy; <span id="year">2026</span> Ada Lovelace. Built from scratch.</p>
-      <a href="#top">Back to top</a>
-    </div>
-  </footer>
-
-  <script src="assets/js/main.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vighnesh H M — Software Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Vighnesh H M — software engineer focused on AI engineering, Backend and DevOps."
+    />
+    <meta name="theme-color" content="#f1f0eb" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/fonts/manrope-variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/jetbrains-mono-variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var dark = stored
+            ? stored === "dark"
+            : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var root = document.documentElement;
+          root.classList.toggle("dark", dark);
+          root.style.colorScheme = dark ? "dark" : "light";
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.content = dark ? "#0f0f0e" : "#f1f0eb";
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
